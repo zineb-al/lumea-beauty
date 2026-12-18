@@ -1,0 +1,235 @@
+
+import { useEffect, useState } from "react";
+
+const API_URL = "http://localhost:5001/api/produits";
+
+// Images locales des produits
+const productImages = {
+  1: "/images/masque-vitamine-c.jpg",
+  2: "/images/masque-hydratant.jpg",
+  3: "/images/nettoyant-doux.jpg",
+  4: "/images/serum-visage.jpg",
+  5: "/images/gommage-visage.jpg",
+  6: "/images/masque-tissu.jpg",
+  7: "/images/masque-eclat.jpg",
+  8: "/images/serum-vitamine-c.jpg",
+  9: "/images/masque-argile-rose.jpg",
+  10: "/images/creme-hydratante.jpg",
+  13: "/images/creme-solaire-spf-50.jpg",
+  14: "/images/serum-acide-hyaluronique.jpg",
+  15:"/images/masque-aloe-vera.jpg",
+};
+function Products({ cart, setCart }) {
+  const [products, setProducts] = useState([]);
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("Toutes");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    fetch(API_URL)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Erreur lors du chargement des produits");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setProducts(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        setError("Impossible de charger les produits. Vérifiez le serveur.");
+        setLoading(false);
+        console.error(err);
+      });
+  }, []);
+
+  const addToCart = (product) => {
+    setCart((currentCart) => {
+      const existingProduct = currentCart.find(
+        (item) => item.id === product.id
+      );
+
+      if (existingProduct) {
+        return currentCart.map((item) =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+      }
+
+      return [...currentCart, { ...product, quantity: 1 }];
+    });
+  };
+
+  const categories = [
+    "Toutes",
+    ...new Set(products.map((product) => product.category)),
+  ];
+
+  const filteredProducts = products.filter((product) => {
+    const matchesSearch = product.name
+      .toLowerCase()
+      .includes(search.toLowerCase());
+
+    const matchesCategory =
+      category === "Toutes" || product.category === category;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  return (
+    <section className="products" id="produits">
+      <p className="products-subtitle">NOTRE SÉLECTION</p>
+      <h2>Nos produits populaires</h2>
+
+      <div className="cart-info">
+        🛒 Panier : {cart.length} produit(s)
+      </div>
+
+      <input
+        type="text"
+        className="search-input"
+        placeholder="Rechercher un produit..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
+      <div className="category-filters">
+        {categories.map((item) => (
+          <button
+            key={item}
+            className={category === item ? "active-filter" : ""}
+            onClick={() => setCategory(item)}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+
+      {loading && <p>Chargement des produits...</p>}
+      {error && <p className="error-message">{error}</p>}
+
+      {!loading && !error && (
+        <div className="products-grid">
+          {filteredProducts.map((product) => (
+            <div className="product-card" key={product.id}>
+              <img
+                src={productImages[product.id]}
+                alt={product.name}
+                className="product-photo"
+              />
+
+              <h3>{product.name}</h3>
+              <p>{product.category}</p>
+
+              <strong>
+                {Number(product.price).toFixed(2)} MAD
+              </strong>
+
+              <button
+                className="add-cart-btn lumea-soft-button"
+                onClick={() => addToCart(product)}
+              >
+                Ajouter au panier
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="cart-list">
+        <h3>Votre panier</h3>
+
+        {cart.length === 0 ? (
+          <p>Votre panier est vide.</p>
+        ) : (
+          cart.map((item) => (
+            <div className="cart-item" key={item.id}>
+              <p>
+                {item.name} - {item.price} MAD × {item.quantity}
+              </p>
+
+              <div className="quantity-controls">
+                <button
+                  onClick={() =>
+                    setCart((currentCart) =>
+                      currentCart.map((product) =>
+                        product.id === item.id
+                          ? {
+                              ...product,
+                              quantity: product.quantity + 1,
+                            }
+                          : product
+                      )
+                    )
+                  }
+                >
+                  +
+                </button>
+
+                <span>{item.quantity}</span>
+
+                <button
+                  onClick={() =>
+                    setCart((currentCart) =>
+                      currentCart.map((product) =>
+                        product.id === item.id
+                          ? {
+                              ...product,
+                              quantity: Math.max(
+                                1,
+                                product.quantity - 1
+                              ),
+                            }
+                          : product
+                      )
+                    )
+                  }
+                >
+                  -
+                </button>
+              </div>
+
+              <button
+                className="remove-btn"
+                onClick={() =>
+                  setCart((currentCart) =>
+                    currentCart.filter(
+                      (product) => product.id !== item.id
+                    )
+                  )
+                }
+              >
+                Supprimer
+              </button>
+            </div>
+          ))
+        )}
+
+        <strong>
+          Total :{" "}
+          {cart
+            .reduce(
+              (sum, item) =>
+                sum + Number(item.price) * item.quantity,
+              0
+            )
+            .toFixed(2)}{" "}
+          MAD
+        </strong>
+
+        <button
+          className="clear-cart-btn"
+          onClick={() => setCart([])}
+          disabled={cart.length === 0}
+        >
+          Vider le panier
+        </button>
+      </div>
+    </section>
+  );
+}
+
+export default Products;
