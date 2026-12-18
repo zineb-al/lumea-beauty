@@ -92,7 +92,7 @@ function Home() {
       </section>
 
       <section className="popular-section">
-        <h1>salam </h1>
+       
         <p className="section-subtitle">NOTRE SÉLECTION</p>
         <h2>Nos produits populaires</h2>
 
