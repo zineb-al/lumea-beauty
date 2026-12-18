@@ -20,32 +20,7 @@ const demoProducts = [
   { id: 14, name: "Sérum Acide Hyaluronique", price: 120, category: "Serums" },
 ];
 
-const demoProducts = [
-  {
-    id: 1,
-    name: "Masque Vitamine C",
-    price: 35,
-    category: "Catégorie 1",
-  },
-  {
-    id: 2,
-    name: "Masque Hydratant",
-    price: 29,
-    category: "Catégorie 1",
-  },
-  {
-    id: 3,
-    name: "Nettoyant Doux",
-    price: 65,
-    category: "Catégorie 2",
-  },
-  {
-    id: 4,
-    name: "Serum Visage",
-    price: 89,
-    category: "Catégorie 3",
-  },
-];
+
 function Products({ cart, setCart }) {
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState("");
