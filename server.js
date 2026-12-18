@@ -6,7 +6,7 @@ const jwt = require("jsonwebtoken");
 require("dotenv").config();
 
 const db = require("./db");
-const { verifyToken, verifyAdmin } = require("./middleware");
+const { verifyToken, verifyAdmin } = require("./authMiddleware");
 
 const app = express();
 
