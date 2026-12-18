@@ -52,25 +52,26 @@ function Products({ cart, setCart }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    fetch(API_URL)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Erreur lors du chargement des produits");
-        }
-        return response.json();
-      })
-      .then((data) => {
-        setProducts(data);
-        setLoading(false);
-      })
-     .catch((err) => {
-  console.error(err);
-  setProducts(demoProducts);
-  setLoading(false);
-});
-      });
-  }, []);
+ 
+useEffect(() => {
+  fetch(API_URL)
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error("Erreur lors du chargement des produits");
+      }
+      return response.json();
+    })
+    .then((data) => {
+      setProducts(data);
+      setLoading(false);
+    })
+    .catch((err) => {
+      console.error(err);
+      setProducts(demoProducts);
+      setLoading(false);
+    });
+}, []);
+
 
   const addToCart = (product) => {
     setCart((currentCart) => {
