@@ -1,25 +1,46 @@
-```jsx
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-const demoProducts = [
-  { id: 1, name: "Masque Vitamine C", description: "Masque visage pour une routine eclat", price: 35, stock: 20, image: "masque-vitamine-c.jpg", category: "Masques Visage" },
-  { id: 2, name: "Masque Hydratant", description: "Masque pour une routine hydratante", price: 29, stock: 15, image: "masque-hydratant.jpg", category: "Masques Visage" },
-  { id: 3, name: "Nettoyant Doux", description: "Nettoyant visage quotidien", price: 65, stock: 12, image: "nettoyant-doux.jpg", category: "Nettoyants" },
-  { id: 4, name: "Serum Visage", description: "Serum pour le soin quotidien", price: 89, stock: 10, image: "serum-visage.jpg", category: "Serums" },
-  { id: 5, name: "Gommage visage", description: "Gommage doux pour nettoyer et exfolier la peau", price: 139, stock: 20, image: "gommage-visage.jpg", category: "Nettoyants" },
-  { id: 6, name: "Masque en tissu", description: "Masque hydratant pour une peau douce", price: 49, stock: 30, image: "masque-tissu.jpg", category: "Masques Visage" },
-  { id: 7, name: "Masque Eclat", description: "Masque pour une routine eclat et soin du visage", price: 59, stock: 25, image: "masque-eclat.jpg", category: "Masques Visage" },
-  { id: 8, name: "Serum Vitamine C", description: "Serum pour une routine de soin quotidienne", price: 199, stock: 15, image: "serum-vitamine-c.jpg", category: "Serums" },
-  { id: 9, name: "Masque Argile Rose", description: "Masque a l argile rose pour le soin du visage", price: 99, stock: 20, image: "masque-argile-rose.jpg", category: "Masques Visage" },
-  { id: 10, name: "Creme Hydratante", description: "Creme pour hydrater et prendre soin de la peau", price: 129, stock: 17, image: "creme-hydratante.jpg", category: "Crèmes Hydratantes" },
-  { id: 13, name: "Crème Solaire SPF 50", description: "Protection solaire SPF 50 pour protéger la peau", price: 150, stock: 19, image: "creme-solaire-spf-50.jpg", category: "Protection solaire" },
-  { id: 14, name: "Sérum Acide Hyaluronique", description: "Sérum léger à absorption rapide, enrichi en vitamines et antioxydants pour une hydratation intense", price: 120, stock: 20, image: "serum-acide-hyaluronique.jpg", category: "Serums" },
+
+
+// Images locales des produits
+const data = [
+  { id: 1, name: "Masque Vitamine C", price: 150, category: "Masques", description: "Masque éclat vitamine C" },
+  { id: 2, name: "Masque Hydratant", price: 120, category: "Masques", description: "Masque hydratant intense" },
+  { id: 3, name: "Nettoyant Doux", price: 90, category: "Nettoyants", description: "Nettoyant doux pour le visage" },
+  { id: 4, name: "Sérum Visage", price: 180, category: "Sérums", description: "Sérum pour un teint lumineux" },
+  { id: 5, name: "Gommage Visage", price: 70, category: "Soins", description: "Gommage doux pour le visage" },
+  { id: 6, name: "Masque Tissu", price: 60, category: "Masques", description: "Masque tissu hydratant" },
+  { id: 7, name: "Masque Éclat", price: 85, category: "Masques", description: "Masque pour l'éclat" },
+  { id: 8, name: "Sérum Vitamine C", price: 190, category: "Sérums", description: "Sérum vitamine C" },
+  { id: 9, name: "Masque Argile Rose", price: 80, category: "Masques", description: "Masque à l'argile rose" },
+  { id: 10, name: "Crème Hydratante", price: 130, category: "Crèmes", description: "Crème hydratante" },
+  { id: 13, name: "Crème Solaire SPF 50", price: 140, category: "Crèmes", description: "Protection solaire SPF 50" },
+  { id: 14, name: "Sérum Acide Hyaluronique", price: 200, category: "Sérums", description: "Sérum hydratant intense" },
+  { id: 15, name: "Masque Aloe Vera", price: 75, category: "Masques", description: "Masque apaisant aloe vera" },
 ];
-
 function Products({ cart, setCart }) {
-  const [products] = useState(demoProducts);
+  const [products, setProducts] = useState([]);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("Toutes");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+ useEffect(() => {
+  const data = [
+    { id: 1, nom: "Sérum Éclat", prix: 150, description: "Sérum pour un teint lumineux" },
+    { id: 2, nom: "Crème Hydratante", prix: 120, description: "Crème hydratante pour tous types de peau" },
+    { id: 3, nom: "Huile d'Argan", prix: 90, description: "Huile d'argan naturelle" },
+    { id: 4, nom: "Masque Visage", prix: 80, description: "Masque purifiant" },
+    { id: 5, nom: "Eau de Rose", prix: 60, description: "Eau de rose tonifiante" },
+    { id: 6, nom: "Gommage Doux", prix: 70, description: "Gommage doux pour le visage" },
+    { id: 7, nom: "Crème Nuit", prix: 130, description: "Crème de nuit réparatrice" },
+    { id: 8, nom: "Lotion Corps", prix: 100, description: "Lotion hydratante pour le corps" },
+    { id: 9, nom: "Baume Lèvres", prix: 40, description: "Baume nourrissant" },
+    { id: 10, nom: "Coffret Beauté", prix: 250, description: "Coffret complet LUMEA" },
+  ];
+  setProducts(data);
+  setLoading(false);
+}, []);
 
   const addToCart = (product) => {
     setCart((currentCart) => {
@@ -84,31 +105,36 @@ function Products({ cart, setCart }) {
         ))}
       </div>
 
-      <div className="products-grid">
-        {filteredProducts.map((product) => (
-          <div className="product-card" key={product.id}>
-            <img
-              src={"/images/" + product.image}
-              alt={product.name}
-              className="product-photo"
-            />
+      {loading && <p>Chargement des produits...</p>}
+      {error && <p className="error-message">{error}</p>}
 
-            <h3>{product.name}</h3>
-            <p>{product.category}</p>
+      {!loading && !error && (
+        <div className="products-grid">
+          {filteredProducts.map((product) => (
+            <div className="product-card" key={product.id}>
+              <img
+                src={productImages[product.id]}
+                alt={product.name}
+                className="product-photo"
+              />
 
-            <strong>
-              {Number(product.price).toFixed(2)} MAD
-            </strong>
+              <h3>{product.name}</h3>
+              <p>{product.category}</p>
 
-            <button
-              className="add-cart-btn lumea-soft-button"
-              onClick={() => addToCart(product)}
-            >
-              Ajouter au panier
-            </button>
-          </div>
-        ))}
-      </div>
+              <strong>
+                {Number(product.price).toFixed(2)} MAD
+              </strong>
+
+              <button
+                className="add-cart-btn lumea-soft-button"
+                onClick={() => addToCart(product)}
+              >
+                Ajouter au panier
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
 
       <div className="cart-list">
         <h3>Votre panier</h3>
@@ -128,7 +154,10 @@ function Products({ cart, setCart }) {
                     setCart((currentCart) =>
                       currentCart.map((product) =>
                         product.id === item.id
-                          ? { ...product, quantity: product.quantity + 1 }
+                          ? {
+                              ...product,
+                              quantity: product.quantity + 1,
+                            }
                           : product
                       )
                     )
@@ -146,7 +175,10 @@ function Products({ cart, setCart }) {
                         product.id === item.id
                           ? {
                               ...product,
-                              quantity: Math.max(1, product.quantity - 1),
+                              quantity: Math.max(
+                                1,
+                                product.quantity - 1
+                              ),
                             }
                           : product
                       )
@@ -198,4 +230,4 @@ function Products({ cart, setCart }) {
 }
 
 export default Products;
-```
+
