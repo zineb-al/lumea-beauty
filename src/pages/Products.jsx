@@ -19,6 +19,32 @@ const productImages = {
   14: "/images/serum-acide-hyaluronique.jpg",
   15:"/images/masque-aloe-vera.jpg",
 };
+const demoProducts = [
+  {
+    id: 1,
+    name: "Masque Vitamine C",
+    price: 35,
+    category: "Catégorie 1",
+  },
+  {
+    id: 2,
+    name: "Masque Hydratant",
+    price: 29,
+    category: "Catégorie 1",
+  },
+  {
+    id: 3,
+    name: "Nettoyant Doux",
+    price: 65,
+    category: "Catégorie 2",
+  },
+  {
+    id: 4,
+    name: "Serum Visage",
+    price: 89,
+    category: "Catégorie 3",
+  },
+];
 function Products({ cart, setCart }) {
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState("");
@@ -38,10 +64,11 @@ function Products({ cart, setCart }) {
         setProducts(data);
         setLoading(false);
       })
-      .catch((err) => {
-        setError("Impossible de charger les produits. Vérifiez le serveur.");
-        setLoading(false);
-        console.error(err);
+     .catch((err) => {
+  console.error(err);
+  setProducts(demoProducts);
+  setLoading(false);
+});
       });
   }, []);
 
