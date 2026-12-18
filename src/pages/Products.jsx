@@ -4,21 +4,22 @@ import { useEffect, useState } from "react";
 const API_URL = "http://localhost:5001/api/produits";
 
 // Images locales des produits
-const productImages = {
-  1: "/images/masque-vitamine-c.jpg",
-  2: "/images/masque-hydratant.jpg",
-  3: "/images/nettoyant-doux.jpg",
-  4: "/images/serum-visage.jpg",
-  5: "/images/gommage-visage.jpg",
-  6: "/images/masque-tissu.jpg",
-  7: "/images/masque-eclat.jpg",
-  8: "/images/serum-vitamine-c.jpg",
-  9: "/images/masque-argile-rose.jpg",
-  10: "/images/creme-hydratante.jpg",
-  13: "/images/creme-solaire-spf-50.jpg",
-  14: "/images/serum-acide-hyaluronique.jpg",
-  15:"/images/masque-aloe-vera.jpg",
-};
+
+const demoProducts = [
+  { id: 1, name: "Masque Vitamine C", price: 35, category: "Masques Visage" },
+  { id: 2, name: "Masque Hydratant", price: 29, category: "Masques Visage" },
+  { id: 3, name: "Nettoyant Doux", price: 65, category: "Nettoyants" },
+  { id: 4, name: "Serum Visage", price: 89, category: "Serums" },
+  { id: 5, name: "Gommage visage", price: 139, category: "Nettoyants" },
+  { id: 6, name: "Masque en tissu", price: 49, category: "Masques Visage" },
+  { id: 7, name: "Masque Eclat", price: 59, category: "Masques Visage" },
+  { id: 8, name: "Serum Vitamine C", price: 199, category: "Serums" },
+  { id: 9, name: "Masque Argile Rose", price: 99, category: "Masques Visage" },
+  { id: 10, name: "Creme Hydratante", price: 129, category: "Crèmes Hydratantes" },
+  { id: 13, name: "Crème Solaire SPF 50", price: 150, category: "Protection solaire" },
+  { id: 14, name: "Sérum Acide Hyaluronique", price: 120, category: "Serums" },
+];
+
 const demoProducts = [
   {
     id: 1,
