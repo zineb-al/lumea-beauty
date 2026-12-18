@@ -88,7 +88,7 @@ function Products({ cart, setCart }) {
         {filteredProducts.map((product) => (
           <div className="product-card" key={product.id}>
             <img
-              src={`/images/${product.image}`}
+              src={"/images/" + product.image}
               alt={product.name}
               className="product-photo"
             />
